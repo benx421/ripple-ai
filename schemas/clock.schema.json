@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ClockResponse",
+  "description": "Response from POST /tick and POST /advance.",
+  "type": "object",
+  "required": ["current_day"],
+  "properties": {
+    "current_day": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "The simulation day after the operation."
+    }
+  }
+}

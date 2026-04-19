@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LogsResponse",
+  "description": "Response from GET /logs. Logistics log entries, ordered however you like (newest-first is a reasonable default).",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "origin_id",
+      "dest_id",
+      "status",
+      "impact_score",
+      "expected_day",
+      "created_at"
+    ],
+    "properties": {
+      "id": {
+        "type": "integer"
+      },
+      "origin_id": {
+        "type": "integer"
+      },
+      "dest_id": {
+        "type": "integer"
+      },
+      "status": {
+        "type": "string",
+        "enum": ["ON_TIME", "DELAYED", "CANCELLED", "BLOCKED"]
+      },
+      "impact_score": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "expected_day": {
+        "type": "integer",
+        "description": "Simulation day the shipment was originally due."
+      },
+      "revised_day": {
+        "type": ["integer", "null"],
+        "description": "Updated arrival day after the cascade. Null when no revision is known yet."
+      },
+      "description": {
+        "type": ["string", "null"],
+        "description": "LLM-generated narrative for this log entry."
+      },
+      "created_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Wall-clock timestamp (not simulation day) for when the row was inserted."
+      }
+    }
+  }
+}

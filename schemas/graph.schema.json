@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GraphResponse",
+  "description": "Response from GET /graph. The full supply chain graph with current node health.",
+  "type": "object",
+  "required": ["nodes", "edges"],
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "type", "health"],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["SUPPLIER", "PORT", "FACTORY", "DISTRIBUTION_CENTRE", "RETAILER"]
+          },
+          "health": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Current operational capacity."
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["origin_id", "dest_id", "lead_time_days"],
+        "properties": {
+          "origin_id": {
+            "type": "integer"
+          },
+          "dest_id": {
+            "type": "integer"
+          },
+          "lead_time_days": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

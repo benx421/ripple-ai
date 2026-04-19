@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CascadeOutput",
+  "description": "Output of a single disruption trigger. Returned by POST /disruptions.",
+  "type": "object",
+  "required": ["disruption_id", "origin_node_id", "triggered_at", "affected_nodes"],
+  "properties": {
+    "disruption_id": {
+      "type": "integer",
+      "description": "Identifier for the disruption that produced this cascade."
+    },
+    "origin_node_id": {
+      "type": "integer",
+      "description": "Node where the disruption was applied."
+    },
+    "triggered_at": {
+      "type": "integer",
+      "description": "Simulation day on which the disruption was triggered."
+    },
+    "affected_nodes": {
+      "type": "array",
+      "description": "Every downstream node affected by the cascade, ordered however you like.",
+      "items": {
+        "type": "object",
+        "required": [
+          "node_id",
+          "path_distance",
+          "impact_score",
+          "expected_day",
+          "revised_day",
+          "status",
+          "description"
+        ],
+        "properties": {
+          "node_id": {
+            "type": "integer"
+          },
+          "path_distance": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Summed lead time in days from the origin node to this node."
+          },
+          "impact_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "LLM-estimated severity of the impact for this specific node."
+          },
+          "expected_day": {
+            "type": "integer",
+            "description": "Simulation day on which an unaffected shipment would have arrived."
+          },
+          "revised_day": {
+            "type": "integer",
+            "description": "Simulation day on which the shipment is now expected to arrive."
+          },
+          "status": {
+            "type": "string",
+            "enum": ["ON_TIME", "DELAYED", "CANCELLED", "BLOCKED"]
+          },
+          "description": {
+            "type": "string",
+            "description": "Short LLM-generated narrative of what happened at this node."
+          }
+        }
+      }
+    }
+  }
+}
